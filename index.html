@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToysMaker — Dashboard des ventes 2003-2005</title>
+
+  <!-- Librairie de graphiques (nécessite une connexion internet) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <div class="header">
+    <div>
+      <h1>ToysMaker — Dashboard des ventes</h1>
+      <p>Analyse commerciale 2003 · 2004 · 2005 &nbsp;·&nbsp; 2 823 lignes de commandes</p>
+    </div>
+    <span class="badge">Interactive</span>
+  </div>
+
+  <div class="container">
+
+    <!-- ===== FILTRES ===== -->
+    <div class="filter-bar">
+      <label>Filtrer par :</label>
+      <label>Année</label>
+      <select id="selYear" onchange="update()">
+        <option value="all">Toutes les années</option>
+        <option value="2003">2003</option>
+        <option value="2004">2004</option>
+        <option value="2005">2005</option>
+      </select>
+      <label>Trimestre</label>
+      <select id="selQ" onchange="update()">
+        <option value="all">Tous les trimestres</option>
+        <option value="Q1">Q1</option>
+        <option value="Q2">Q2</option>
+        <option value="Q3">Q3</option>
+        <option value="Q4">Q4</option>
+      </select>
+    </div>
+
+    <!-- ===== KPIs ===== -->
+    <div class="section-title">KPIs clés</div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Chiffre d'affaires</div>
+        <div class="kpi-value" id="kpiCA">—</div>
+        <div class="kpi-sub"  id="kpiCAEvol"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Nb de commandes</div>
+        <div class="kpi-value" id="kpiOrders">—</div>
+        <div class="kpi-sub"  id="kpiOrdersEvol"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Panier moyen</div>
+        <div class="kpi-value" id="kpiPanier">—</div>
+        <div class="kpi-sub"  id="kpiPanierEvol"></div>
+      </div>
+    </div>
+
+    <!-- ===== CA & COMMANDES ===== -->
+    <div class="section-title">Chiffre d'affaires & commandes</div>
+    <div class="chart-card">
+      <div class="tabs" id="tabsCa">
+        <button class="tab active" onclick="switchTab('ca','ann')">Annuel</button>
+        <button class="tab"        onclick="switchTab('ca','trim')">Par trimestre</button>
+      </div>
+      <div class="ca-legend">
+        <span><span class="legend-dot" style="background:#378ADD"></span>CA (€)</span>
+        <span><span class="legend-dot" style="background:#D85A30; border-radius:50%"></span>Commandes</span>
+      </div>
+      <div style="position:relative; height:240px">
+        <canvas id="chartCA"></canvas>
+      </div>
+    </div>
+
+    <!-- ===== PANIER MOYEN + GÉOGRAPHIE ===== -->
+    <div class="two-col">
+      <div class="chart-card">
+        <div class="tabs" id="tabsPanier">
+          <button class="tab active" onclick="switchTab('panier','ann')">Annuel</button>
+          <button class="tab"        onclick="switchTab('panier','trim')">Par trimestre</button>
+        </div>
+        <div class="chart-title">Panier moyen</div>
+        <div style="position:relative; height:200px">
+          <canvas id="chartPanier"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title" id="geoTitle">Top 10 pays</div>
+        <div style="position:relative; height:230px">
+          <canvas id="chartGeo"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TOP / FLOP PRODUITS ===== -->
+    <div class="section-title">Top / Flop produits</div>
+    <div class="chart-card">
+      <div class="chart-title" id="prodTitle">Classement des lignes de produits</div>
+      <div id="prodBars" class="rank-list"></div>
+    </div>
+
+    <!-- ===== ÉVOLUTION PAR PRODUIT ===== -->
+    <div class="section-title">Variation des ventes par produit (2003–2005)</div>
+    <div class="chart-card">
+      <div class="legend" id="legEvo"></div>
+      <div style="position:relative; height:260px">
+        <canvas id="chartEvo"></canvas>
+      </div>
+    </div>
+
+    <!-- ===== TOP ENTREPRISES ===== -->
+    <div class="section-title">Top entreprises</div>
+    <div class="chart-card">
+      <div class="chart-title" id="compTitle">Top 10 entreprises</div>
+      <div id="compBars" class="rank-list"></div>
+    </div>
+
+    <p class="footer">ToysMaker Sales Dashboard — Données 2003-2005</p>
+
+  </div><!-- /container -->
+
+  <!-- Logique du dashboard -->
+  <script src="dashboard.js"></script>
+
+</body>
+</html>
